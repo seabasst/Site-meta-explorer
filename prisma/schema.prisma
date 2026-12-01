@@ -344,6 +344,19 @@ model AdObservation {
   @@index([observedAt])
 }
 
+// Genome year recap ("Genome 2026") per brand, served at /<year>/<slug>. Built outside the repo
+// (data/genome-2026/build_recaps.py) and loaded by scripts/genome-recap-load.mjs. Stored here,
+// not in git: the repo is public and this is Meta Platform Data, shown only behind the terms gate.
+model GenomeRecap {
+  year    Int
+  slug    String
+  name    String
+  data    Json
+  builtAt DateTime @default(now())
+
+  @@id([year, slug])
+}
+
 model AdAsset {
   id String @id @default(cuid())
 
