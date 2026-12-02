@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Scrollback 2026 · Ditt år i annonser',
-  description: 'Hur många annonser startade ni 2026, vilken dag var störst och vilken annons gick längst? Svenska märken på Meta, år för år.',
+  description: 'Hur många annonser startade ni 2026, vilken dag var störst och vilken annons gick längst? Nordiska märken på Meta, år för år.',
 };
 
 // Brand names only, no figures: this page is open, the recaps sit behind the terms gate.

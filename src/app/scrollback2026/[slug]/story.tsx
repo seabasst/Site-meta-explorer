@@ -229,7 +229,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     <Line>Ditt annonsår är här,</Line>
     <Big i={1} base={92} text={name} />
     <Line i={2}>allt du gjorde på Meta, 1 januari till 30 november.</Line>
-    <Foot>Jämfört med {d.peers} svenska märken. Tryck för att fortsätta.</Foot>
+    <Foot>Jämfört med {d.peers} nordiska märken. Tryck för att fortsätta.</Foot>
   </> });
 
   // Guess before the volume reveal. The card waits for an answer; tapping beside the buttons skips it.
@@ -362,7 +362,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     <Kicker>Marknader</Kicker>
     <Line>Ditt största land</Line>
     <Big i={1} base={88} text={country(d.topCountry.cc)} />
-    <Line i={2}>{d.topCountry.rank === 1 ? `Störst av ${d.topCountry.of} svenska märken där.` : `Plats ${d.topCountry.rank} av ${d.topCountry.of} svenska märken där.`} {pct(d.seShare)} av dina annonser nådde Sverige. Medianen: {pct(m.seShare)}.</Line>
+    <Line i={2}>{d.topCountry.rank === 1 ? `Störst av ${d.topCountry.of} nordiska märken där.` : `Plats ${d.topCountry.rank} av ${d.topCountry.of} nordiska märken där.`} {pct(d.seShare)} av dina annonser nådde Sverige. Medianen: {pct(m.seShare)}.</Line>
     <Foot>Räckvidd i {d.countriesReached} länder i EU och Storbritannien. Texter på {d.languages} språk.</Foot>
   </> });
 
@@ -392,7 +392,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
       ...(d.lifeMedian !== null && R.lifeMedian !== null ? [['Livslängd i median, dagar', d.lifeMedian, R.lifeMedian] as [string, number, number]] : []),
     ]} />
     <Up i={4} className="mt-6">
-      <Link href={`/2026/${R.slug}`} className="inline-flex items-center gap-2 rounded-full bg-[#101322] px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-[#1235e2]">
+      <Link href={`/scrollback2026/${R.slug}`} className="inline-flex items-center gap-2 rounded-full bg-[#101322] px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-[#1235e2]">
         Se Scrollback 2026 för {R.name} <ArrowUpRight size={16} />
       </Link>
     </Up>
@@ -429,7 +429,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
         </div>
       ))}
     </Up>
-    <Foot>genome.kirimedia.co/ads-wrapped · Källa: Meta Ad Library</Foot>
+    <Foot>genome.kirimedia.co/scrollback2026 · Källa: Meta Ad Library</Foot>
   </> });
 
   out.push({ theme: 'night', label: 'Slut', body: <>
@@ -444,7 +444,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
       <button onClick={share} className="rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
         {copied ? 'Länken är kopierad' : 'Dela din Scrollback 2026'}
       </button>
-      <Link href="/ads-wrapped" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
+      <Link href="/scrollback2026" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
     </Up>
     <Foot>Källa: Meta Ad Library, annonser som visats i EU och Storbritannien 1 januari till 30 november 2026.</Foot>
   </> });
@@ -549,7 +549,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <Link href="/ads-wrapped" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
+            <Link href="/scrollback2026" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
           </div>
           <div key={i} className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pb-8 pt-4" aria-live="polite">
             <span className="sr-only">Kort {i + 1} av {list.length}: {card.label}</span>

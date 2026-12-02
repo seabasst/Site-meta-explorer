@@ -26,7 +26,7 @@ export function Landing({ brands }: { brands: { slug: string; name: string }[] }
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4ff3f]">Scrollback 2026</div>
             <h1 className="mt-4 max-w-3xl text-[48px] font-black leading-[0.95] tracking-[-0.05em] md:text-[84px]">Ditt år i annonser.</h1>
             <p className="mt-5 max-w-xl text-[17px] font-medium leading-relaxed text-white/80">
-              Veckorytm, epoker, topp 5, din närmaste rival och din annonsprofil. Vi har räknat på {brands.length} svenska
+              Veckorytm, epoker, topp 5, din närmaste rival och din annonsprofil. Vi har räknat på {brands.length} nordiska
               märken i Meta Ad Library, 1 januari till 30 november 2026.
             </p>
           </div>
@@ -46,7 +46,7 @@ export function Landing({ brands }: { brands: { slug: string; name: string }[] }
           <ul className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {hits.map((b) => (
               <li key={b.slug}>
-                <Link href={`/2026/${b.slug}`}
+                <Link href={`/scrollback2026/${b.slug}`}
                   className="group flex items-center justify-between rounded-2xl bg-white px-5 py-3.5 text-[15px] font-medium ring-1 ring-slate-200/80 transition hover:ring-[#1235e2]">
                   {b.name}
                   <ArrowRight size={16} className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#1235e2]" />

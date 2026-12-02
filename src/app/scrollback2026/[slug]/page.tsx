@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await getName((await params).slug);
   if (!r) return {};
   const title = `${r.name} · Scrollback 2026`;
-  const description = `Ditt år i annonser på Meta: ${r.name} jämfört med andra svenska märken.`;
+  const description = `Ditt år i annonser på Meta: ${r.name} jämfört med andra nordiska märken.`;
   return { title, description, openGraph: { title, description }, twitter: { card: 'summary_large_image', title, description } };
 }
 
