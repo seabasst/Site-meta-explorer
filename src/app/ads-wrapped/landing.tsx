@@ -23,7 +23,7 @@ export function Landing({ brands }: { brands: { slug: string; name: string }[] }
       <main className="mx-auto max-w-5xl px-4 pb-24 md:px-6">
         <section className="relative mt-4 grid items-center gap-8 overflow-hidden rounded-[36px] bg-[#1235e2] px-7 py-12 text-white md:mt-8 md:grid-cols-[1fr_auto] md:px-14 md:py-16">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4ff3f]">Genome 2026</div>
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4ff3f]">Scrollback 2026</div>
             <h1 className="mt-4 max-w-3xl text-[48px] font-black leading-[0.95] tracking-[-0.05em] md:text-[84px]">Ditt år i annonser.</h1>
             <p className="mt-5 max-w-xl text-[17px] font-medium leading-relaxed text-white/80">
               Veckorytm, epoker, topp 5, din närmaste rival och din annonsprofil. Vi har räknat på {brands.length} svenska
@@ -61,7 +61,7 @@ export function Landing({ brands }: { brands: { slug: string; name: string }[] }
 
         <p className="mt-16 max-w-xl text-[13px] leading-relaxed text-slate-500">
           Källa: Meta Ad Library, annonser som visats i EU och Storbritannien. Ad Library visar inte spend eller ROAS,
-          så Genome 2026 handlar om volym, rytm, räckvidd och marknader.
+          så Scrollback 2026 handlar om volym, rytm, räckvidd och marknader.
         </p>
       </main>
     </div>
@@ -84,7 +84,7 @@ function Request() {
       const r = await fetch('/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, topic: `Genome 2026: ${brand.trim()}` }),
+        body: JSON.stringify({ email, topic: `Scrollback 2026: ${brand.trim()}` }),
       });
       if (!r.ok) throw new Error('Det gick inte att skicka. Försök igen.');
       setState('done');
@@ -101,14 +101,14 @@ function Request() {
           <span className="grid h-11 w-11 place-items-center rounded-full bg-[#d4ff3f] text-[#101322]"><Check size={20} /></span>
           <h2 className="mt-5 text-xl font-semibold tracking-tight">Tack, vi har fått det</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-            Vi hör av oss till <b className="font-medium text-[#101322]">{email}</b> när Genome 2026 för {brand.trim()} är klart.
+            Vi hör av oss till <b className="font-medium text-[#101322]">{email}</b> när Scrollback 2026 för {brand.trim()} är klar.
           </p>
         </div>
       ) : (
         <form onSubmit={submit} noValidate>
           <h2 id="ask" className="text-2xl font-semibold leading-tight tracking-[-0.02em]">Saknas ditt märke?</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-            Säg vilket märke och vilka konkurrenter ni vill jämföras med, så tar vi fram ert Genome 2026.
+            Säg vilket märke och vilka konkurrenter ni vill jämföras med, så tar vi fram er Scrollback 2026.
           </p>
           <label htmlFor="r-brand" className="mt-6 block text-sm font-medium text-slate-700">Märke och konkurrenter</label>
           <input id="r-brand" value={brand} onChange={(e) => { setBrand(e.target.value); setError(''); }} required
@@ -121,7 +121,7 @@ function Request() {
           {error && <p className="mt-2 text-sm text-[#c2185b]" role="alert">{error}</p>}
           <button type="submit" disabled={state === 'sending'}
             className="mt-5 w-full rounded-full bg-[#1235e2] py-3.5 text-[15px] font-bold text-white transition hover:bg-[#101322] active:scale-[0.99] disabled:opacity-60">
-            {state === 'sending' ? 'Skickar…' : 'Be om ert Genome 2026'}
+            {state === 'sending' ? 'Skickar…' : 'Be om er Scrollback 2026'}
           </button>
         </form>
       )}

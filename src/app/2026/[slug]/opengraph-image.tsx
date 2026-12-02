@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { prisma } from '@/lib/prisma';
 
-export const alt = 'Genome 2026';
+export const alt = 'Scrollback 2026';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ position: 'absolute', right: -140, top: -140, width: 460, height: 460, borderRadius: 999, background: '#d4ff3f' }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34 }}>
         <div style={{ width: 34, height: 34, borderRadius: 11, background: '#d4ff3f' }} />
-        <span style={{ fontWeight: 700 }}>genome</span>
+        <span style={{ fontWeight: 700 }}>scrollback</span>
         <span style={{ color: 'rgba(255,255,255,.7)' }}>2026</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>

@@ -225,7 +225,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
   const topTheme = themeRows.find((t) => d.themes[t] >= 0.05);
 
   out.push({ theme: 'night', deco: 'orb', label: 'Intro', body: <>
-    <Kicker>Genome 2026</Kicker>
+    <Kicker>Scrollback 2026</Kicker>
     <Line>Ditt annonsår är här,</Line>
     <Big i={1} base={92} text={name} />
     <Line i={2}>allt du gjorde på Meta, 1 januari till 30 november.</Line>
@@ -393,7 +393,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     ]} />
     <Up i={4} className="mt-6">
       <Link href={`/2026/${R.slug}`} className="inline-flex items-center gap-2 rounded-full bg-[#101322] px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-[#1235e2]">
-        Se Genome 2026 för {R.name} <ArrowUpRight size={16} />
+        Se Scrollback 2026 för {R.name} <ArrowUpRight size={16} />
       </Link>
     </Up>
     <Foot>Deras annonsprofil: {PROFILES[R.profile][0]}.</Foot>
@@ -437,12 +437,12 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     <Big i={1} base={60} text="Vad gav det i marginal?" />
     <Line i={2}>Annonsbiblioteket visar volym och räckvidd. Inte spend, ROAS eller vad som blev kvar efter varukostnad och frakt. Det räknar vi fram tillsammans med dig.</Line>
     <Up i={3} className="relative z-10 mt-7 flex flex-col gap-3">
-      <a href={`mailto:sebastian@kirimedia.co?subject=${encodeURIComponent(`Genome 2026: ${name}`)}`}
+      <a href={`mailto:sebastian@kirimedia.co?subject=${encodeURIComponent(`Scrollback 2026: ${name}`)}`}
         className="rounded-full bg-[#d4ff3f] py-3.5 text-center text-[15px] font-bold text-[#101322] transition hover:bg-white">
         Boka en genomgång
       </a>
       <button onClick={share} className="rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
-        {copied ? 'Länken är kopierad' : 'Dela ditt Genome 2026'}
+        {copied ? 'Länken är kopierad' : 'Dela din Scrollback 2026'}
       </button>
       <Link href="/ads-wrapped" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
     </Up>
@@ -458,7 +458,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
   const [guess, setGuess] = useState<number | null>(null);
   const share = useCallback(async () => {
     const url = location.href;
-    if (navigator.share) { await navigator.share({ title: `${name} · Genome 2026`, url }).catch(() => {}); return; }
+    if (navigator.share) { await navigator.share({ title: `${name} · Scrollback 2026`, url }).catch(() => {}); return; }
     await navigator.clipboard.writeText(url);
     setCopied(true);
   }, [name]);
@@ -524,7 +524,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
           <ChevronLeft size={20} />
         </button>
         <section
-          aria-roledescription="berättelse" aria-label={`Genome 2026 för ${name}`}
+          aria-roledescription="berättelse" aria-label={`Scrollback 2026 för ${name}`}
           onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { setDown(null); setPaused(false); }}
           className={`@container relative flex h-[100dvh] w-screen select-none flex-col overflow-hidden transition-colors duration-500 md:h-[min(860px,92dvh)] md:w-auto md:aspect-[9/16] md:rounded-[32px] ${THEMES[card.theme]}`}
         >
@@ -541,7 +541,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
           </div>
           <div className="relative z-10 flex items-center gap-2 px-4 pt-3 text-[13px]">
             <span className="h-4 w-4 rounded-[6px] bg-[var(--accent)]" aria-hidden />
-            <span className="font-bold tracking-[-0.02em]">genome</span>
+            <span className="font-bold tracking-[-0.02em]">scrollback</span>
             <span className="text-[var(--muted)]">2026</span>
             <span className="flex-1" />
             {i < last && (
