@@ -27,6 +27,11 @@ export type RecapData = {
 };
 
 const CARD_MS = 6500;
+const QUIZ_MS = 2200; // how long the answer stays before the volume card
+// Quiz options: the real count rounded to two significant figures plus three decoys. The factor set is picked from
+// the count itself, so the right answer lands in a different slot per brand without Math.random (SSR-safe).
+const QUIZ_SETS = [[1, 1.7, 2.6, 4], [0.5, 1, 1.7, 2.8], [0.35, 0.6, 1, 1.7], [0.25, 0.4, 0.65, 1]];
+const round2 = (n: number) => { const p = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.round(n / p) * p; };
 const num = (n: number) => n.toLocaleString('sv-SE');
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const country = (cc: string) => { try { return new Intl.DisplayNames(['sv'], { type: 'region' }).of(cc) ?? cc; } catch { return cc; } };
@@ -73,7 +78,7 @@ const THEMES = {
 } as const;
 
 type DecoKind = 'orb' | 'rings' | 'pills' | 'dots' | 'burst';
-type Card = { theme: keyof typeof THEMES; deco?: DecoKind; label: string; body: React.ReactNode };
+type Card = { theme: keyof typeof THEMES; deco?: DecoKind; label: string; body: React.ReactNode; quiz?: boolean };
 
 // Shapes in the lower right corner, mostly off the card so they never sit under the text.
 function Deco({ kind }: { kind: DecoKind }) {
@@ -209,7 +214,7 @@ function Duel({ rows, rival }: { rows: [string, number, number][]; rival: string
   );
 }
 
-function cards(name: string, d: RecapData, share: () => void, copied: boolean): Card[] {
+function cards(name: string, d: RecapData, share: () => void, copied: boolean, guess: number | null, setGuess: (n: number) => void): Card[] {
   const m = d.medians;
   const out: Card[] = [];
   const fav = d.weekdays.indexOf(Math.max(...d.weekdays));
@@ -225,6 +230,29 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean): 
     <Big i={1} base={92} text={name} />
     <Line i={2}>allt du gjorde på Meta, 1 januari till 30 november.</Line>
     <Foot>Jämfört med {d.peers} svenska D2C-märken. Tryck för att fortsätta.</Foot>
+  </> });
+
+  // Guess before the volume reveal. The card waits for an answer; tapping beside the buttons skips it.
+  const answer = round2(d.started);
+  const options = [...new Set(QUIZ_SETS[d.started % 4].map((f) => round2(Math.max(1, d.started * f))))];
+  if (options.length >= 3) out.push({ theme: 'pink', label: 'Gissa', quiz: true, body: <>
+    <Kicker>Gissa först</Kicker>
+    <Big i={1} base={60} text="Hur många annonser startade du i år?" />
+    <Up i={2} className="mt-7 grid grid-cols-2 gap-3">
+      {options.map((o) => (
+        <button key={o} onClick={() => guess === null && setGuess(o)} aria-pressed={guess === o} disabled={guess !== null && o !== answer && o !== guess}
+          className={`rounded-2xl py-4 text-[26px] font-black tracking-[-0.03em] ring-1 transition ${
+            guess === null ? 'ring-current/30 hover:bg-current/10 hover:ring-current/70'
+            : o === answer ? 'bg-[#101322] text-[#d4ff3f] ring-[#101322]'
+            : o === guess ? 'line-through opacity-45 ring-current/30' : 'opacity-30 ring-current/20'}`}>
+          {num(o)}
+        </button>
+      ))}
+    </Up>
+    {guess !== null && <Up><p className="mt-5 text-[22px] font-black tracking-[-0.02em]">
+      {guess === answer ? 'Rätt. Du har koll.' : `Nej, det var ${guess < answer ? 'fler' : 'färre'}.`}
+    </p></Up>}
+    <Foot>{d.started >= 100 ? 'Alternativen är avrundade. ' : ''}Det exakta antalet kommer på nästa kort.</Foot>
   </> });
 
   out.push({ theme: 'blue', deco: 'pills', label: 'Volym', body: <>
@@ -427,21 +455,25 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [guess, setGuess] = useState<number | null>(null);
   const share = useCallback(async () => {
     const url = location.href;
     if (navigator.share) { await navigator.share({ title: `${name} · Genome 2026`, url }).catch(() => {}); return; }
     await navigator.clipboard.writeText(url);
     setCopied(true);
   }, [name]);
-  const list = cards(name, d, share, copied);
+  const list = cards(name, d, share, copied, guess, setGuess);
   const last = list.length - 1;
   const go = useCallback((n: number) => setI((c) => Math.max(0, Math.min(last, c + n))), [last]);
+  const card = list[i];
+  const waiting = !!card.quiz && guess === null;
+  const ms = card.quiz ? QUIZ_MS : CARD_MS;
 
   useEffect(() => {
-    if (paused || i === last) return;
-    const t = setTimeout(() => go(1), CARD_MS);
+    if (paused || waiting || i === last) return;
+    const t = setTimeout(() => go(1), ms);
     return () => clearTimeout(t);
-  }, [i, paused, last, go]);
+  }, [i, paused, waiting, ms, last, go]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -468,7 +500,6 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
     go(e.clientX - r.left < r.width / 3 ? -1 : 1);
   };
 
-  const card = list[i];
   return (
     <main className="grid min-h-[100dvh] place-items-center bg-[#07080f] antialiased md:py-6"
       style={{ fontFamily: 'var(--font-geist-sans), system-ui, sans-serif' }}>
@@ -502,8 +533,9 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
             {list.map((_, j) => (
               <div key={j} className="h-[3px] flex-1 overflow-hidden rounded-full bg-current/20">
                 <div key={j === i ? `on-${i}` : j}
-                  className={`h-full rounded-full bg-current ${j === i && i < last ? 'g-bar' : ''}`}
-                  style={{ width: j < i || (j === i && i === last) ? '100%' : j > i ? 0 : undefined, animationPlayState: paused ? 'paused' : 'running' }} />
+                  className={`h-full rounded-full bg-current ${j === i && i < last && !waiting ? 'g-bar' : ''}`}
+                  style={{ width: j < i || (j === i && i === last) ? '100%' : j > i || waiting ? 0 : undefined,
+                    animationDuration: `${ms}ms`, animationPlayState: paused ? 'paused' : 'running' }} />
               </div>
             ))}
           </div>
