@@ -429,7 +429,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
         </div>
       ))}
     </Up>
-    <Foot>genome.kirimedia.co/2026 · Källa: Meta Ad Library</Foot>
+    <Foot>genome.kirimedia.co/ads-wrapped · Källa: Meta Ad Library</Foot>
   </> });
 
   out.push({ theme: 'night', label: 'Slut', body: <>
@@ -444,7 +444,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
       <button onClick={share} className="rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
         {copied ? 'Länken är kopierad' : 'Dela ditt Genome 2026'}
       </button>
-      <Link href="/2026" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
+      <Link href="/ads-wrapped" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
     </Up>
     <Foot>Källa: Meta Ad Library, annonser som visats i EU och Storbritannien 1 januari till 30 november 2026.</Foot>
   </> });
@@ -549,7 +549,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <Link href="/2026" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
+            <Link href="/ads-wrapped" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
           </div>
           <div key={i} className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pb-8 pt-4" aria-live="polite">
             <span className="sr-only">Kort {i + 1} av {list.length}: {card.label}</span>
