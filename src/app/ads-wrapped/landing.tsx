@@ -27,7 +27,7 @@ export function Landing({ brands }: { brands: { slug: string; name: string }[] }
             <h1 className="mt-4 max-w-3xl text-[48px] font-black leading-[0.95] tracking-[-0.05em] md:text-[84px]">Ditt år i annonser.</h1>
             <p className="mt-5 max-w-xl text-[17px] font-medium leading-relaxed text-white/80">
               Veckorytm, epoker, topp 5, din närmaste rival och din annonsprofil. Vi har räknat på {brands.length} svenska
-              D2C-märken i Meta Ad Library, 1 januari till 30 november 2026.
+              märken i Meta Ad Library, 1 januari till 30 november 2026.
             </p>
           </div>
           <div aria-hidden className="relative order-first h-28 w-44 justify-self-end md:order-none md:h-64 md:w-64">

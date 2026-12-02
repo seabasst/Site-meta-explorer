@@ -229,7 +229,7 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     <Line>Ditt annonsår är här,</Line>
     <Big i={1} base={92} text={name} />
     <Line i={2}>allt du gjorde på Meta, 1 januari till 30 november.</Line>
-    <Foot>Jämfört med {d.peers} svenska D2C-märken. Tryck för att fortsätta.</Foot>
+    <Foot>Jämfört med {d.peers} svenska märken. Tryck för att fortsätta.</Foot>
   </> });
 
   // Guess before the volume reveal. The card waits for an answer; tapping beside the buttons skips it.
