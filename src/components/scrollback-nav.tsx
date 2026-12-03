@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BarChart3 } from "lucide-react";
 
 const TABS = [
   { href: "/scrollback", label: "Alla" },
@@ -12,91 +13,40 @@ const TABS = [
 export function ScrollbackNav() {
   const pathname = usePathname();
   return (
-    <>
-      <nav className="sb-nav" aria-label="Scrollback-sektioner">
-        <Link href="/scrollback" className="sb-nav-brand">
-          Scrollback<span>· KiriMedia</span>
+    <nav className="fixed top-0 left-0 right-0 z-[60] bg-[#101322]/90 backdrop-blur-md border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <Link href="/scrollback" className="flex items-center gap-2.5 group shrink-0">
+          <div className="bg-[#1235e2] p-1.5 rounded-lg text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105">
+            <BarChart3 className="w-4 h-4" strokeWidth={2} />
+          </div>
+          <span className="text-[15px] font-semibold text-white tracking-tight">
+            Scrollback
+          </span>
         </Link>
-        <div className="sb-nav-tabs">
+
+        <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1">
           {TABS.map((t) => {
-            const active = pathname === t.href;
+            const active =
+              pathname === t.href ||
+              (t.href === "/scrollback/facebook-ads" && pathname.startsWith("/scrollback/facebook-ads"));
             return (
               <Link
                 key={t.href}
                 href={t.href}
-                className={`sb-nav-tab${active ? " active" : ""}`}
                 aria-current={active ? "page" : undefined}
+                className={[
+                  "text-[13px] font-medium px-3 sm:px-4 py-1.5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                  active
+                    ? "bg-[#1235e2] text-white"
+                    : "text-slate-400 hover:text-white",
+                ].join(" ")}
               >
                 {t.label}
               </Link>
             );
           })}
         </div>
-      </nav>
-      <style jsx global>{`
-        .sb-nav {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          z-index: 60;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          padding: 0.85rem max(20px, env(safe-area-inset-left, 0px)) 0.85rem max(20px, env(safe-area-inset-left, 0px));
-          background: rgba(15, 42, 31, 0.72);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(244, 236, 216, 0.1);
-          font-family: "Inter", system-ui, sans-serif;
-        }
-        .sb-nav-brand {
-          font-family: "Fraunces", Georgia, serif;
-          font-size: 1rem;
-          font-weight: 500;
-          color: #f4ecd8;
-          text-decoration: none;
-          letter-spacing: -0.01em;
-          white-space: nowrap;
-        }
-        .sb-nav-brand span {
-          color: rgba(244, 236, 216, 0.4);
-          font-style: italic;
-          font-weight: 400;
-          margin-left: 0.4rem;
-          font-size: 0.85rem;
-        }
-        .sb-nav-tabs {
-          display: flex;
-          gap: 0.25rem;
-          background: rgba(244, 236, 216, 0.06);
-          border: 1px solid rgba(244, 236, 216, 0.1);
-          border-radius: 999px;
-          padding: 3px;
-        }
-        .sb-nav-tab {
-          padding: 0.4rem 0.9rem;
-          border-radius: 999px;
-          font-size: 0.78rem;
-          font-weight: 600;
-          letter-spacing: 0.04em;
-          color: rgba(244, 236, 216, 0.65);
-          text-decoration: none;
-          transition: all 0.2s ease;
-          white-space: nowrap;
-        }
-        .sb-nav-tab:hover { color: #f4ecd8; }
-        .sb-nav-tab.active {
-          background: #e85a5a;
-          color: #fff;
-        }
-        @media (max-width: 560px) {
-          .sb-nav { padding: 0.65rem 14px; }
-          .sb-nav-brand span { display: none; }
-          .sb-nav-tab { padding: 0.35rem 0.7rem; font-size: 0.72rem; }
-        }
-      `}</style>
-    </>
+      </div>
+    </nav>
   );
 }

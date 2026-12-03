@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ScrollbackNav } from "@/components/scrollback-nav";
 
 export const metadata = {
-  title: "Scrollback · KiriMedia",
+  title: "Scrollback · Genome",
   description: "Årets prestationer, berättade som en scrollback. Facebook Ads och GEO.",
 };
 
@@ -10,222 +10,106 @@ export default function ScrollbackHub() {
   return (
     <>
       <ScrollbackNav />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600;700&display=swap"
-      />
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <main className="relative min-h-screen bg-[#101322] overflow-hidden">
+        {/* Ambient gradient orbs */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#1235e2]/8 blur-[120px]" />
+          <div className="absolute bottom-[-30%] right-[-5%] w-[500px] h-[500px] rounded-full bg-[#1235e2]/5 blur-[100px]" />
+          <div className="absolute top-[40%] right-[20%] w-[300px] h-[300px] rounded-full bg-[#1235e2]/3 blur-[80px]" />
+        </div>
 
-      <main className="hub">
-        <div className="hub-inner">
-          <div className="hub-eyebrow">
-            <span className="dot" />
-            Scrollback · 2026
+        {/* Noise */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.03] z-10"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-20 max-w-7xl mx-auto px-6 pt-32 pb-20 min-h-screen flex items-center">
+          <div className="w-full">
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] uppercase tracking-[0.15em] font-medium text-[#1235e2] bg-[#1235e2]/10 border border-[#1235e2]/20 mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1235e2]" />
+              Scrollback · 2026
+            </span>
+
+            <h1 className="font-serif italic text-4xl md:text-6xl lg:text-7xl tracking-tighter leading-[0.95] text-white mb-6 max-w-[14ch]">
+              Året som siffror —{" "}
+              <span className="text-[#1235e2]">fast snyggt</span>.
+            </h1>
+
+            <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-[55ch] mb-16">
+              Spotify Wrapped för resultat. Välj vilken berättelse ni vill se först.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+              {/* Facebook Ads */}
+              <Link
+                href="/scrollback/facebook-ads"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/20 hover:bg-white/[0.04] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] min-h-[320px] flex flex-col"
+              >
+                <div className="absolute top-[-30%] right-[-20%] w-[400px] h-[400px] rounded-full bg-[#1235e2]/10 blur-[80px] group-hover:bg-[#1235e2]/15 transition-colors duration-500" />
+                <div className="relative flex items-center justify-between mb-8">
+                  <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-semibold text-[#1235e2] bg-[#1235e2]/15 border border-[#1235e2]/25">
+                    Facebook Ads
+                  </span>
+                  <svg className="w-5 h-5 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div className="relative flex-1">
+                  <h2 className="font-serif italic text-2xl md:text-3xl text-white tracking-tight leading-tight mb-3">
+                    Så här annonserade ni.
+                  </h2>
+                  <p className="text-slate-400 text-[15px] leading-relaxed max-w-[36ch]">
+                    Volym, räckvidd, toppannonsen, formatfördelning och månadsrytm —
+                    direkt från Meta Ad Library.
+                  </p>
+                </div>
+                <div className="relative mt-8 pt-5 border-t border-white/10 text-[11px] uppercase tracking-[0.15em] font-semibold text-emerald-400">
+                  ● Live · Desenio demo
+                </div>
+              </Link>
+
+              {/* GEO */}
+              <Link
+                href="/geo-scrollback"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/20 hover:bg-white/[0.04] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] min-h-[320px] flex flex-col"
+              >
+                <div className="absolute top-[-30%] right-[-20%] w-[400px] h-[400px] rounded-full bg-[#f59e0b]/10 blur-[80px] group-hover:bg-[#f59e0b]/15 transition-colors duration-500" />
+                <div className="relative flex items-center justify-between mb-8">
+                  <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-semibold text-[#f59e0b] bg-[#f59e0b]/15 border border-[#f59e0b]/25">
+                    GEO
+                  </span>
+                  <svg className="w-5 h-5 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div className="relative flex-1">
+                  <h2 className="font-serif italic text-2xl md:text-3xl text-white tracking-tight leading-tight mb-3">
+                    Så här syntes ni i AI.
+                  </h2>
+                  <p className="text-slate-400 text-[15px] leading-relaxed max-w-[36ch]">
+                    Omnämnanden i Google AI och ChatGPT, share of voice mot
+                    konkurrenter, vinnarsidor och innehållsvall.
+                  </p>
+                </div>
+                <div className="relative mt-8 pt-5 border-t border-white/10 text-[11px] uppercase tracking-[0.15em] font-semibold text-emerald-400">
+                  ● Live · Blomsterlandet demo
+                </div>
+              </Link>
+            </div>
+
+            <p className="text-[11px] uppercase tracking-[0.15em] font-semibold text-slate-500">
+              Powered by GEO Pulse ·{" "}
+              <span className="font-serif italic text-[13px] text-slate-300 tracking-normal normal-case">
+                Levererad av KiriMedia
+              </span>
+            </p>
           </div>
-          <h1 className="hub-title">
-            Året som siffror — <em>fast snyggt</em>.
-          </h1>
-          <p className="hub-sub">
-            Spotify Wrapped för resultat. Välj vilken berättelse ni vill se först.
-          </p>
-
-          <div className="cards">
-            <Link href="/scrollback/facebook-ads" className="card card-fb">
-              <div className="card-top">
-                <span className="card-tag">Facebook Ads</span>
-                <span className="card-arrow" aria-hidden>↗</span>
-              </div>
-              <div className="card-body">
-                <h2>Så här annonserade ni.</h2>
-                <p>
-                  Spend, räckvidd, top-ads, hooks och stängningsrytm från hela året —
-                  från Meta Ad Library och era egna konton.
-                </p>
-              </div>
-              <div className="card-foot">
-                <span>Snart tillgänglig</span>
-              </div>
-            </Link>
-
-            <Link href="/geo-scrollback" className="card card-geo">
-              <div className="card-top">
-                <span className="card-tag">GEO</span>
-                <span className="card-arrow" aria-hidden>↗</span>
-              </div>
-              <div className="card-body">
-                <h2>Så här syntes ni i AI.</h2>
-                <p>
-                  Omnämnanden i Google AI och ChatGPT, share of voice mot
-                  konkurrenter, vinnarsidor och innehållsvall.
-                </p>
-              </div>
-              <div className="card-foot">
-                <span className="live">● Live · Blomsterlandet demo</span>
-              </div>
-            </Link>
-          </div>
-
-          <p className="hub-footer">
-            Powered by GEO Pulse · Levererad av{" "}
-            <em>KiriMedia</em>
-          </p>
         </div>
       </main>
     </>
   );
 }
-
-const CSS = `
-:root {
-  --ink: #0f2a1f;
-  --moss: #1b3b2a;
-  --cream: #f4ecd8;
-  --paper: #ede3c7;
-  --petal: #e85a5a;
-  --petal-soft: #f4a3a3;
-  --bloom: #ffb347;
-  --mist: rgba(244, 236, 216, 0.72);
-  --dim: rgba(244, 236, 216, 0.5);
-  --line: rgba(244, 236, 216, 0.14);
-  color-scheme: dark;
-}
-html, body { background: var(--ink); margin: 0; padding: 0; }
-body { color: var(--cream); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
-* { box-sizing: border-box; }
-
-.hub {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 20% 10%, #3a6b4a 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 90%, #5a2020 0%, transparent 55%),
-    var(--ink);
-  padding: 7rem max(24px, env(safe-area-inset-left, 0px)) 4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hub-inner { width: 100%; max-width: 1080px; margin: 0 auto; }
-.hub-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--dim);
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-}
-.hub-eyebrow .dot {
-  display: inline-block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--petal);
-  margin-right: 0.6rem;
-  vertical-align: middle;
-}
-.hub-title {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(2.6rem, 7vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem;
-  text-wrap: balance;
-  max-width: 14ch;
-}
-.hub-title em { font-style: italic; color: var(--petal-soft); font-weight: 400; }
-.hub-sub {
-  color: var(--mist);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  max-width: 48ch;
-  margin: 0 0 3rem;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 4rem;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-  min-height: 320px;
-  position: relative;
-  overflow: hidden;
-}
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(244, 236, 216, 0.3);
-}
-.card:focus-visible { outline: 2px solid var(--bloom); outline-offset: 4px; }
-
-.card-fb {
-  background: linear-gradient(140deg, rgba(31, 92, 184, 0.18) 0%, rgba(15, 42, 31, 0.6) 70%);
-  border-color: rgba(100, 160, 255, 0.2);
-}
-.card-geo {
-  background: linear-gradient(140deg, rgba(232, 90, 90, 0.18) 0%, rgba(27, 59, 42, 0.6) 70%);
-  border-color: rgba(232, 90, 90, 0.3);
-}
-
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
-.card-tag {
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 700;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(244, 236, 216, 0.1);
-}
-.card-fb .card-tag { color: #b6d1ff; background: rgba(100, 160, 255, 0.15); }
-.card-geo .card-tag { color: var(--petal-soft); background: rgba(232, 90, 90, 0.2); }
-.card-arrow { font-size: 1.4rem; color: var(--mist); font-family: 'Fraunces', serif; }
-
-.card-body { flex: 1; }
-.card-body h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.85rem;
-}
-.card-body p { color: var(--mist); font-size: 0.95rem; margin: 0; max-width: 36ch; }
-
-.card-foot {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--dim);
-  font-weight: 600;
-}
-.card-foot .live { color: var(--petal); }
-
-.hub-footer {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
-  font-weight: 600;
-}
-.hub-footer em {
-  font-family: 'Fraunces', serif;
-  font-style: italic;
-  font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--cream);
-  font-weight: 400;
-}
-`;
