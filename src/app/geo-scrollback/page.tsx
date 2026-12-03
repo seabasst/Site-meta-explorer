@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ScrollbackNav } from "@/components/scrollback-nav";
 
 export default function GeoScrollback() {
   const deckRef = useRef<HTMLDivElement>(null);
@@ -61,6 +62,7 @@ export default function GeoScrollback() {
 
   return (
     <>
+      <ScrollbackNav />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link
@@ -331,7 +333,7 @@ body {
 .headline { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; margin: 0 0 1.5rem; text-wrap: balance; }
 .caption { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 
-.hero { background: radial-gradient(ellipse at 30% 20%, #3a6b4a 0%, var(--moss) 40%, var(--ink) 100%); }
+.hero { background: radial-gradient(ellipse at 30% 20%, #3a6b4a 0%, var(--moss) 40%, var(--ink) 100%); padding-top: 6rem; }
 .hero .mark { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream); margin-bottom: 2rem; }
 .hero .mark svg { width: 14px; height: 14px; }
 .hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(3.5rem, 13vw, 10rem); line-height: 0.88; letter-spacing: -0.035em; margin: 0; }
