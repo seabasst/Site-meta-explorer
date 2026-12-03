@@ -36,7 +36,7 @@ export default function ScrollbackHub() {
           <Ghost className="h-16 w-14 text-stone-900 drop-shadow-[0_12px_14px_rgba(28,25,23,0.25)] animate-[ghost-float_4s_ease-in-out_infinite] motion-reduce:animate-none md:h-20 md:w-[70px]" />
           <span className="mt-6 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium text-stone-600 ring-1 ring-stone-200/80">Scrollback · 2026</span>
           <h1 className="mt-6 max-w-3xl text-balance text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] md:text-[64px]">
-            Året i siffror. <span className="text-rose-600">Fast snyggt.</span>
+            Flödet glömmer. <span className="text-rose-600">Vi gjorde inte det.</span>
           </h1>
           <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-stone-500 md:text-lg">
             Spotify Wrapped för resultat. Välj vilken berättelse ni vill se först.
