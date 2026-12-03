@@ -247,23 +247,24 @@ export default function GeoScrollback() {
 
 const CSS = `
 :root {
-  --bg: #101322;
-  --bg-lift: #151a2e;
-  --bg-light: #f6f6f8;
-  --blue: #1235e2;
-  --blue-light: #5B8DEF;
-  --accent: #f59e0b;
-  --white: #ffffff;
-  --muted: #94a3b8;
-  --dim: #64748b;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
+  /* Genome (src/app/dashboard/v3): stone ink, paper, rose. --blue keeps its name but is Genome rose. */
+  --bg: #1c1917;
+  --bg-lift: #292524;
+  --bg-light: #FAF9F7;
+  --blue: #e11d48;
+  --blue-light: #fb7185;
+  --accent: #fb7185;
+  --white: #FAF9F7;
+  --muted: #a8a29e;
+  --dim: #78716c;
+  --line: rgba(250, 249, 247, 0.08);
+  --line-strong: rgba(250, 249, 247, 0.14);
   color-scheme: dark;
 }
 html, body { background: var(--bg); margin: 0; padding: 0; }
 body {
   color: var(--white);
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
   overflow: hidden;
@@ -294,9 +295,9 @@ body {
 /* Orbs */
 .orbs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .orb { position: absolute; border-radius: 50%; filter: blur(100px); }
-.orb-1 { top: -20%; left: -10%; width: 600px; height: 600px; background: rgba(18, 53, 226, 0.10); }
-.orb-2 { bottom: -30%; right: -5%; width: 500px; height: 500px; background: rgba(18, 53, 226, 0.08); }
-.orb-3 { top: 20%; right: 10%; width: 400px; height: 400px; background: rgba(18, 53, 226, 0.08); }
+.orb-1 { top: -20%; left: -10%; width: 600px; height: 600px; background: rgba(225, 29, 72, 0.10); }
+.orb-2 { bottom: -30%; right: -5%; width: 500px; height: 500px; background: rgba(225, 29, 72, 0.08); }
+.orb-3 { top: 20%; right: 10%; width: 400px; height: 400px; background: rgba(225, 29, 72, 0.08); }
 
 /* Eyebrow */
 .eyebrow {
@@ -315,19 +316,19 @@ body {
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.4rem 0.85rem; border-radius: 999px;
   font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
-  color: var(--blue); background: rgba(18, 53, 226, 0.1); border: 1px solid rgba(18, 53, 226, 0.25);
+  color: var(--blue); background: rgba(225, 29, 72, 0.1); border: 1px solid rgba(225, 29, 72, 0.25);
   margin-bottom: 2rem;
 }
 .eyebrow-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 
 /* Display type */
 .bignum {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
+  font-family: inherit;
+  font-weight: 600;
+  font-style: normal;
   font-size: clamp(5rem, 22vw, 14rem);
   line-height: 0.88;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
   color: var(--white);
   margin: 0;
@@ -336,9 +337,9 @@ body {
 .bignum .unit { font-size: 0.5em; vertical-align: 0.3em; letter-spacing: 0; margin-left: 0.1em; }
 
 .headline {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
+  font-family: inherit;
+  font-weight: 600;
+  font-style: normal;
   font-size: clamp(2.2rem, 5.5vw, 4rem);
   line-height: 0.95;
   letter-spacing: -0.02em;
@@ -346,7 +347,7 @@ body {
   text-wrap: balance;
   color: var(--white);
 }
-.headline em { font-style: italic; color: var(--blue-light); }
+.headline em { font-style: normal; color: var(--blue-light); }
 
 .sub {
   font-size: clamp(1rem, 1.4vw, 1.15rem);
@@ -365,17 +366,21 @@ body {
 }
 
 /* HERO */
-.hero { background: var(--bg); padding-top: 6rem; }
+.hero { background: radial-gradient(55% 60% at 50% 0%, #ffe4e6 0%, rgba(250, 249, 247, 0) 70%), var(--bg-light); color: #1c1917; padding-top: 6rem; }
+.hero .orbs { display: none; }
+.hero-h1 { letter-spacing: -0.045em !important; }
+.hero .meta { border-top-color: rgba(28, 25, 23, 0.1) !important; color: #78716c !important; }
+.hero .meta span strong, .hero-h1 .brand { color: #1c1917 !important; }
 .hero-h1 {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
+  font-family: inherit;
+  font-weight: 600;
   font-size: clamp(3.5rem, 12vw, 9rem);
   line-height: 0.9;
   letter-spacing: -0.03em;
   margin: 0;
 }
 .hero-h1 .brand { display: block; color: var(--white); font-style: normal; }
-.hero-h1 .italic-accent { display: block; color: var(--blue); font-style: italic; margin-top: 0.1em; }
+.hero-h1 .italic-accent { display: block; color: var(--blue); font-style: normal; margin-top: 0.1em; }
 .hero .meta {
   display: flex; gap: 2rem; flex-wrap: wrap;
   margin-top: 3rem; padding-top: 1.5rem;
@@ -403,7 +408,7 @@ body {
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
   border: 1px solid var(--line-strong);
 }
-.pill.active { background: rgba(18, 53, 226, 0.15); color: var(--blue-light); border-color: rgba(18, 53, 226, 0.3); }
+.pill.active { background: rgba(225, 29, 72, 0.15); color: var(--blue-light); border-color: rgba(225, 29, 72, 0.3); }
 .pill.muted { color: var(--dim); }
 
 /* Chapters */
@@ -411,23 +416,23 @@ body {
 .chapter::before {
   content: ""; position: absolute; top: -15%; right: -10%;
   width: 500px; height: 500px; border-radius: 50%;
-  background: rgba(18, 53, 226, 0.08); filter: blur(100px); z-index: 0;
+  background: rgba(225, 29, 72, 0.08); filter: blur(100px); z-index: 0;
 }
 
 .chapter-light {
   background: var(--bg-light);
-  color: #0f172a;
+  color: #1c1917;
 }
-.chapter-light .eyebrow { color: rgba(15, 23, 42, 0.55); }
+.chapter-light .eyebrow { color: rgba(28, 25, 23, 0.55); }
 .chapter-light .eyebrow .dot { background: var(--blue); }
-.chapter-light .headline { color: #0f172a; }
+.chapter-light .headline { color: #1c1917; }
 .chapter-light .headline em { color: var(--blue); }
-.chapter-light .bignum { color: #0f172a; }
-.chapter-light .sub { color: rgba(15, 23, 42, 0.68); }
-.chapter-light .caption { color: rgba(15, 23, 42, 0.5); }
+.chapter-light .bignum { color: #1c1917; }
+.chapter-light .sub { color: rgba(28, 25, 23, 0.68); }
+.chapter-light .caption { color: rgba(28, 25, 23, 0.5); }
 
 .chapter-highlight {
-  background: linear-gradient(135deg, #1a1535 0%, #0f1328 60%, var(--bg) 100%);
+  background: linear-gradient(135deg, #4c0519 0%, #1c1917 60%, var(--bg) 100%);
 }
 
 /* Share of voice chart */
@@ -448,15 +453,15 @@ body {
   border-radius: 12px;
 }
 .url {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.82rem; color: var(--accent);
   word-break: break-all; margin-bottom: 1.5rem; line-height: 1.6;
 }
 .url strong { color: var(--white); }
 .url-card .stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
 .url-card .stats div strong {
-  display: block; font-family: 'Instrument Serif', serif;
-  font-size: 2.5rem; font-weight: 400; font-style: italic;
+  display: block; font-family: inherit;
+  font-size: 2.5rem; font-weight: 600; font-style: normal;
   color: var(--white); line-height: 1; margin-bottom: 0.25rem;
   font-variant-numeric: tabular-nums;
 }
@@ -473,20 +478,20 @@ body {
 }
 .moat-item {
   padding: 1rem 1.2rem;
-  background: rgba(18, 53, 226, 0.04);
+  background: rgba(225, 29, 72, 0.04);
   border-left: 3px solid var(--blue);
   border-radius: 3px;
   display: flex; justify-content: space-between; align-items: center;
   gap: 1rem; min-width: 0;
 }
 .moat-item .slug {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.75rem; color: rgba(15, 23, 42, 0.75);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem; color: rgba(28, 25, 23, 0.75);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
 .moat-item .num {
-  font-family: 'Instrument Serif', serif; font-style: italic;
-  font-size: 1.2rem; font-weight: 400; color: var(--blue);
+  font-family: inherit; font-style: normal;
+  font-size: 1.2rem; font-weight: 600; color: var(--blue);
   font-variant-numeric: tabular-nums; flex-shrink: 0;
 }
 
@@ -502,13 +507,13 @@ body {
 }
 .vs-side.you .vs-label { color: var(--blue-light); }
 .vs-name {
-  font-family: 'Instrument Serif', serif; font-style: italic;
-  font-size: 1.6rem; color: var(--white); margin-bottom: 1.5rem; font-weight: 400;
+  font-family: inherit; font-style: normal;
+  font-size: 1.6rem; color: var(--white); margin-bottom: 1.5rem; font-weight: 600;
 }
 .vs-side.you .vs-name { color: var(--blue-light); }
 .vs-n {
-  font-family: 'Instrument Serif', serif; font-style: italic;
-  font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; font-weight: 400;
+  font-family: inherit; font-style: normal;
+  font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; font-weight: 600;
   font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
   color: var(--white);
 }
@@ -519,14 +524,14 @@ body {
   margin-top: 0.5rem; font-weight: 600;
 }
 .vs-x {
-  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-family: inherit; font-style: normal;
   font-size: 2rem; color: var(--dim);
 }
 .vs-caption {
   text-align: center; margin: 2.5rem auto 0;
   color: var(--muted); font-size: 1rem;
 }
-.vs-caption strong { color: var(--accent); font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.4em; }
+.vs-caption strong { color: var(--accent); font-family: inherit; font-style: normal; font-size: 1.4em; }
 @media (max-width: 640px) {
   .vs-split { grid-template-columns: 1fr; gap: 0.5rem; }
   .vs-x { font-size: 1.4rem; }
@@ -542,8 +547,8 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .summary div strong {
-  display: block; font-family: 'Instrument Serif', serif; font-style: italic;
-  font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem);
+  display: block; font-family: inherit; font-style: normal;
+  font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.5rem);
   color: var(--accent); line-height: 1;
   margin-bottom: 0.4rem; font-variant-numeric: tabular-nums;
 }
@@ -559,9 +564,9 @@ body {
   letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
 }
 .footer .kiri {
-  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-family: inherit; font-style: normal;
   font-size: 1rem; letter-spacing: 0;
-  text-transform: none; color: var(--white); font-weight: 400;
+  text-transform: none; color: var(--white); font-weight: 600;
 }
 
 /* Dots nav */
@@ -573,7 +578,7 @@ body {
 }
 .dots button {
   width: 8px; height: 8px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(120, 113, 108, 0.6);
   background: transparent; padding: 0; cursor: pointer;
   transition: all .3s ease;
 }

@@ -16,10 +16,6 @@ const nextConfig: NextConfig = {
         destination: "https://genome.kirimedia.co/:path",
         permanent: false,
       },
-      // Scrollback 2026 lives at /scrollback2026 (landing) and /scrollback2026/[slug]; the earlier names point there.
-      { source: "/ads-wrapped", destination: "/scrollback2026", permanent: false },
-      { source: "/2026", destination: "/scrollback2026", permanent: false },
-      { source: "/2026/:slug", destination: "/scrollback2026/:slug", permanent: false },
     ];
   },
   async rewrites() {

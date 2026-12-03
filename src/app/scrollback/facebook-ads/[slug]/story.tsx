@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 import { metaAdUrl } from '@/lib/meta-ad-url';
+import { Ghost } from '@/app/dashboard/v3/ui';
 
 // The shape written by data/genome-2026/build_recaps.py into GenomeRecap.data.
 type Ad = { id: string; page: string; start: string };
@@ -50,10 +51,10 @@ const fit = (text: string, base: number) => {
   return `min(${base}px, calc((100cqw - 3.5rem) / ${(chars * 0.62).toFixed(2)}))`;
 };
 
-// [label, in a sentence, colour in the era strip (on the dark card)]
+// [label, in a sentence, colour in the era strip (on the ink card)]. Rose and paper are Genome's; emerald and amber are data-only.
 const THEME: Record<Theme | 'quiet', [string, string, string]> = {
-  bw: ['Black Week', 'Black Week', '#ffffff'], singles: ['Singles Day', 'Singles Day', '#9db3ff'],
-  offer: ['Rea', 'rea', '#ff5ca8'], xmas: ['Jul', 'jul', '#5ee6c1'], new: ['Nyheter', 'nyheter', '#d4ff3f'],
+  bw: ['Black Week', 'Black Week', '#FAF9F7'], singles: ['Singles Day', 'Singles Day', '#fda4af'],
+  offer: ['Rea', 'rea', '#e11d48'], xmas: ['Jul', 'jul', '#34d399'], new: ['Nyheter', 'nyheter', '#fbbf24'],
   other: ['Utan kampanjord', 'utan kampanjord', 'rgba(255,255,255,.2)'], quiet: ['Inga nya annonser', 'inga nya annonser', 'transparent'],
 };
 
@@ -68,16 +69,17 @@ const PROFILES = {
   hitmaker: ['Hitjägaren', (d: RecapData) => `Dina 10 % största annonser stod för ${pct(d.top10Share ?? 0)} av räckvidden. Medianen: ${pct(d.medians.top10Share)}.`],
 } as const;
 
-// Genome's blue and night, with lime and pink for the Wrapped-style energy. --shape colours the decoration.
+// Genome's palette (src/app/dashboard/v3): paper, stone ink, rose and its blush tint. --shape colours the decoration,
+// --eyes the ghost's eyes (the card colour).
 const THEMES = {
-  night: 'bg-[#101322] text-white [--accent:#d4ff3f] [--shape:#1235e2] [--muted:rgba(255,255,255,.64)]',
-  blue: 'bg-[#1235e2] text-white [--accent:#d4ff3f] [--shape:#d4ff3f] [--muted:rgba(255,255,255,.76)]',
-  lime: 'bg-[#d4ff3f] text-[#101322] [--accent:#1235e2] [--shape:#1235e2] [--muted:rgba(16,19,34,.68)]',
-  pink: 'bg-[#ff5ca8] text-[#101322] [--accent:#101322] [--shape:#ffffff] [--muted:rgba(16,19,34,.72)]',
-  light: 'bg-[#f6f6f8] text-[#101322] [--accent:#1235e2] [--shape:#ff5ca8] [--muted:rgba(16,19,34,.62)]',
+  ink: 'bg-stone-900 text-[#FAF9F7] [--accent:#fb7185] [--shape:#e11d48] [--eyes:#1c1917] [--muted:rgba(250,249,247,.62)]',
+  rose: 'bg-rose-600 text-white [--accent:#ffe4e6] [--shape:#fb7185] [--eyes:#e11d48] [--muted:rgba(255,255,255,.78)]',
+  paper: 'bg-[#FAF9F7] text-stone-900 [--accent:#e11d48] [--shape:#ffe4e6] [--eyes:#FAF9F7] [--muted:rgba(28,25,23,.58)]',
+  blush: 'bg-[#ffe4e6] text-stone-900 [--accent:#e11d48] [--shape:#fda4af] [--eyes:#ffe4e6] [--muted:rgba(28,25,23,.62)]',
+  white: 'bg-white text-stone-900 [--accent:#e11d48] [--shape:#ffe4e6] [--eyes:#ffffff] [--muted:rgba(28,25,23,.58)]',
 } as const;
 
-type DecoKind = 'orb' | 'rings' | 'pills' | 'dots' | 'burst';
+type DecoKind = 'orb' | 'rings' | 'pills' | 'dots' | 'burst' | 'ghost';
 type Card = { theme: keyof typeof THEMES; deco?: DecoKind; label: string; body: React.ReactNode; quiz?: boolean };
 
 // Shapes in the lower right corner, mostly off the card so they never sit under the text.
@@ -88,6 +90,7 @@ function Deco({ kind }: { kind: DecoKind }) {
     <div aria-hidden className={`${box} g-pop`}>
       <div className="g-float h-full w-full">
         {kind === 'orb' && <div className="h-full w-full rounded-full" style={shape} />}
+        {kind === 'ghost' && <Ghost eyes="var(--eyes)" className="h-[86%] w-[86%] -rotate-12 text-[var(--shape)]" />}
         {kind === 'rings' && [1, 0.72, 0.44].map((s) => (
           <div key={s} className="absolute inset-0 m-auto rounded-full border-[3px]" style={{ width: `${s * 100}%`, height: `${s * 100}%`, borderColor: 'var(--shape)' }} />
         ))}
@@ -180,7 +183,7 @@ function Shares({ rows, i = 3 }: { rows: [string, number, number][]; i?: number 
           <div className="flex justify-between text-[14px] font-semibold"><span>{label}</span><span>{pct(v)}</span></div>
           <div className="relative mt-1.5 h-2.5 rounded-full bg-current/15">
             <div className="g-wide h-full rounded-full bg-current" style={{ width: `${(v / max) * 100}%`, animationDelay: `${500 + k * 80}ms` }} />
-            <div className="absolute -top-1 h-[18px] w-[3px] rounded-full bg-white" style={{ left: `calc(${(m / max) * 100}% - 1.5px)` }} />
+            <div className="absolute -top-1 h-[18px] w-[3px] rounded-full bg-[var(--accent)]" style={{ left: `calc(${(m / max) * 100}% - 1.5px)` }} />
           </div>
         </div>
       ))}
@@ -224,7 +227,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     .sort((a, b) => d.themes[b] - d.themes[a]);
   const topTheme = themeRows.find((t) => d.themes[t] >= 0.05);
 
-  out.push({ theme: 'night', deco: 'orb', label: 'Intro', body: <>
+  out.push({ theme: 'ink', deco: 'ghost', label: 'Intro', body: <>
     <Kicker>Scrollback 2026</Kicker>
     <Line>Ditt annonsår är här,</Line>
     <Big i={1} base={92} text={name} />
@@ -235,7 +238,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
   // Guess before the volume reveal. The card waits for an answer; tapping beside the buttons skips it.
   const answer = round2(d.started);
   const options = [...new Set(QUIZ_SETS[d.started % 4].map((f) => round2(Math.max(1, d.started * f))))];
-  if (options.length >= 3) out.push({ theme: 'pink', label: 'Gissa', quiz: true, body: <>
+  if (options.length >= 3) out.push({ theme: 'blush', label: 'Gissa', quiz: true, body: <>
     <Kicker>Gissa först</Kicker>
     <Big i={1} base={60} text="Hur många annonser startade du i år?" />
     <Up i={2} className="mt-7 grid grid-cols-2 gap-3">
@@ -243,7 +246,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
         <button key={o} onClick={() => guess === null && setGuess(o)} aria-pressed={guess === o} disabled={guess !== null && o !== answer && o !== guess}
           className={`rounded-2xl py-4 text-[26px] font-black tracking-[-0.03em] ring-1 transition ${
             guess === null ? 'ring-current/30 hover:bg-current/10 hover:ring-current/70'
-            : o === answer ? 'bg-[#101322] text-[#d4ff3f] ring-[#101322]'
+            : o === answer ? 'bg-stone-900 text-white ring-stone-900'
             : o === guess ? 'line-through opacity-45 ring-current/30' : 'opacity-30 ring-current/20'}`}>
           {num(o)}
         </button>
@@ -255,20 +258,20 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     <Foot>{d.started >= 100 ? 'Alternativen är avrundade. ' : ''}Det exakta antalet kommer på nästa kort.</Foot>
   </> });
 
-  out.push({ theme: 'blue', deco: 'pills', label: 'Volym', body: <>
+  out.push({ theme: 'rose', deco: 'pills', label: 'Volym', body: <>
     <Kicker>Volym</Kicker>
     <Line>Du startade</Line>
     <Big i={1} base={112} text={num(d.started)}><Count to={d.started} /></Big>
     <Line i={2}>annonser i år. {d.startedRank === 1 ? `Flest av alla ${d.peers} märken.` : `Plats ${d.startedRank} av ${d.peers}.`} Medianen var {num(Math.round(m.started))}.</Line>
     {d.startedRank <= d.peers / 4 && <Up i={3}>
-      <span className="mt-5 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-[15px] font-black text-[#101322]">
+      <span className="mt-5 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-[15px] font-black text-rose-700">
         Topp {Math.ceil((100 * d.startedRank) / d.peers)} % av märkena
       </span>
     </Up>}
     {d.catSize > 1 && <Foot>Plats {d.catRank} av {d.catSize} inom {d.category}.</Foot>}
   </> });
 
-  out.push({ theme: 'lime', deco: 'dots', label: 'Veckorytm', body: <>
+  out.push({ theme: 'paper', deco: 'dots', label: 'Veckorytm', body: <>
     <Kicker>Din veckorytm</Kicker>
     <Line>Du lanserade helst på</Line>
     <Big i={1} base={96} text={`${WEEKDAY[fav]}ar`} />
@@ -277,7 +280,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     <Foot>Vanligast bland märkena: {WEEKDAY[m.favDay]}. Du lanserade något nytt {d.launchDays} av {d.days} dagar, medianen {Math.round(m.launchDays)}.</Foot>
   </> });
 
-  out.push({ theme: 'night', label: 'Epoker', body: <>
+  out.push({ theme: 'ink', label: 'Epoker', body: <>
     <Kicker>Dina epoker</Kicker>
     {longestEra ? <>
       <Big i={1} base={88} text={THEME[longestEra[0]][0]} />
@@ -300,23 +303,23 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     <Foot>En epok är en månad där ett tema fanns i minst 25 % av de nya annonserna. Grått: inget tema nådde dit.</Foot>
   </> });
 
-  out.push({ theme: 'pink', label: 'Teman', body: <>
+  out.push({ theme: 'blush', label: 'Teman', body: <>
     <Kicker>Dina teman</Kicker>
     <Line>2026 var ditt år</Line>
     <Big i={1} base={64} text={topTheme ? `av ${THEME[topTheme][1]}` : THEME.other[1]} />
     <Shares rows={[...themeRows.slice(0, 4).map((t) => [THEME[t][0], d.themes[t], m.themes[t]] as [string, number, number]),
       [THEME.other[0], d.themes.other, m.themes.other]]} />
-    <Foot>Klassat på rubrik och brödtext, första träff gäller: Black Week, Singles Day, rea, jul, nyheter. Det vita strecket är medianen.</Foot>
+    <Foot>Klassat på rubrik och brödtext, första träff gäller: Black Week, Singles Day, rea, jul, nyheter. Det röda strecket är medianen.</Foot>
   </> });
 
-  if (d.uniqueTexts > 0) out.push({ theme: 'light', deco: 'pills', label: 'Texter', body: <>
+  if (d.uniqueTexts > 0) out.push({ theme: 'white', deco: 'pills', label: 'Texter', body: <>
     <Kicker>Copy</Kicker>
     <Big i={1} base={112} text={num(d.uniqueTexts)}><Count to={d.uniqueTexts} /></Big>
     <Line i={2}>unika annonstexter. Varje text kördes i snitt i {num(d.adsPerText ?? 0)} annonser. Medianen: {num(m.adsPerText)}.</Line>
     <Foot>Plats {d.uniqueTextsRank} av {d.peers} på antal texter.</Foot>
   </> });
 
-  if (d.lifeMedian !== null && d.le7 !== null) out.push({ theme: 'blue', deco: 'rings', label: 'Livslängd', body: <>
+  if (d.lifeMedian !== null && d.le7 !== null) out.push({ theme: 'rose', deco: 'rings', label: 'Livslängd', body: <>
     <Kicker>Livslängd</Kicker>
     <Line>Dina stoppade annonser gick i median</Line>
     <Big i={1} base={104} text={`${d.lifeMedian} ${d.lifeMedian === 1 ? 'dag' : 'dagar'}`} />
@@ -325,7 +328,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
   </> });
 
   const L = d.longest;
-  out.push({ theme: 'lime', deco: 'orb', label: 'Långkörare', body: <>
+  out.push({ theme: 'paper', deco: 'orb', label: 'Långkörare', body: <>
     <Kicker>Din långkörare</Kicker>
     {L.running ? <>
       <Line>En annons har gått sedan</Line>
@@ -339,7 +342,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     <AdLink ad={L} i={3} />
   </> });
 
-  if (d.top5.length) out.push({ theme: 'night', label: 'Topp 5', body: <>
+  if (d.top5.length) out.push({ theme: 'ink', label: 'Topp 5', body: <>
     <Kicker>Dina topp {d.top5.length}</Kicker>
     <Line>Dina största annonser i år, räknat i räckvidd i EU.</Line>
     <Up i={2} className="mt-5 divide-y divide-white/10">
@@ -358,7 +361,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     {d.top10Share !== null && <Foot>Dina 10 % största annonser stod för {pct(d.top10Share)} av räckvidden. Medianen: {pct(m.top10Share)}. Länkarna går till Meta Ad Library.</Foot>}
   </> });
 
-  if (d.topCountry) out.push({ theme: 'pink', deco: 'dots', label: 'Marknader', body: <>
+  if (d.topCountry) out.push({ theme: 'blush', deco: 'dots', label: 'Marknader', body: <>
     <Kicker>Marknader</Kicker>
     <Line>Ditt största land</Line>
     <Big i={1} base={88} text={country(d.topCountry.cc)} />
@@ -366,7 +369,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     <Foot>Räckvidd i {d.countriesReached} länder i EU och Storbritannien. Texter på {d.languages} språk.</Foot>
   </> });
 
-  out.push({ theme: 'night', deco: 'burst', label: 'Black Week', body: d.bw ? <>
+  out.push({ theme: 'ink', deco: 'burst', label: 'Black Week', body: d.bw ? <>
     <Kicker>Black Week</Kicker>
     <Line>Din första Black Week-annons startade</Line>
     <Big i={1} base={80} text={day(d.bw.first)} />
@@ -382,7 +385,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
   </> });
 
   const R = d.rival;
-  if (R) out.push({ theme: 'light', label: 'Rival', body: <>
+  if (R) out.push({ theme: 'white', label: 'Rival', body: <>
     <Kicker>Du mot</Kicker>
     <Big i={1} base={72} text={R.name} />
     <Line i={2}>{R.sameCat ? `Närmast dig i antal annonser inom ${d.category}.` : 'Närmast dig i antal annonser.'}</Line>
@@ -392,7 +395,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
       ...(d.lifeMedian !== null && R.lifeMedian !== null ? [['Livslängd i median, dagar', d.lifeMedian, R.lifeMedian] as [string, number, number]] : []),
     ]} />
     <Up i={4} className="mt-6">
-      <Link href={`/scrollback2026/${R.slug}`} className="inline-flex items-center gap-2 rounded-full bg-[#101322] px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-[#1235e2]">
+      <Link href={`/scrollback/facebook-ads/${R.slug}`} className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-[15px] font-semibold text-white transition hover:bg-rose-600">
         Se Scrollback 2026 för {R.name} <ArrowUpRight size={16} />
       </Link>
     </Up>
@@ -400,7 +403,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
   </> });
 
   const [title, line] = PROFILES[d.profile.key];
-  out.push({ theme: 'blue', deco: 'burst', label: 'Annonsprofil', body: <>
+  out.push({ theme: 'rose', deco: 'burst', label: 'Annonsprofil', body: <>
     <Kicker>Din annonsprofil</Kicker>
     <Big i={1} base={80} text={title} />
     <Line i={2}>{line(d)}</Line>
@@ -417,7 +420,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
     ['Längsta annons', `${num(L.days)} dagar`],
     d.topCountry ? ['Största land', country(d.topCountry.cc)] : ['Unika texter', num(d.uniqueTexts)],
   ];
-  out.push({ theme: 'lime', deco: 'pills', label: 'Ditt 2026', body: <>
+  out.push({ theme: 'paper', deco: 'pills', label: 'Ditt 2026', body: <>
     <Kicker>Ditt 2026</Kicker>
     <Big i={1} base={56} text={name} />
     <Up i={2}><div className="mt-2 text-[26px] font-black tracking-[-0.03em] text-[var(--accent)]">{title}</div></Up>
@@ -429,16 +432,16 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
         </div>
       ))}
     </Up>
-    <Foot>genome.kirimedia.co/scrollback2026 · Källa: Meta Ad Library</Foot>
+    <Foot>genome.kirimedia.co/scrollback/facebook-ads · Källa: Meta Ad Library</Foot>
   </> });
 
-  out.push({ theme: 'night', label: 'Slut', body: <>
+  out.push({ theme: 'ink', label: 'Slut', body: <>
     <Kicker>Det Ad Library inte visar</Kicker>
     <Big i={1} base={60} text="Vad gav det i marginal?" />
     <Line i={2}>Annonsbiblioteket visar volym och räckvidd. Inte spend, ROAS eller vad som blev kvar efter varukostnad och frakt. Det räknar vi fram tillsammans med dig.</Line>
     <Up i={3} className="relative z-10 mt-7 flex flex-col gap-3">
       <Contact name={name} />
-      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://genome.kirimedia.co/scrollback2026/${slug}`)}`}
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://genome.kirimedia.co/scrollback/facebook-ads/${slug}`)}`}
         target="_blank" rel="noopener noreferrer"
         className="flex items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
         Dela på LinkedIn <ArrowUpRight size={16} />
@@ -446,7 +449,7 @@ function cards(name: string, slug: string, d: RecapData, share: () => void, copi
       <p className="text-center text-[13px] text-[var(--muted)]">Tagga KiriMedia så ser vi den.</p>
       <div className="flex justify-center gap-5 text-[14px] text-[var(--muted)]">
         <button onClick={share} className="underline underline-offset-4">{copied ? 'Länken är kopierad' : 'Kopiera länken'}</button>
-        <Link href="/scrollback2026" className="underline underline-offset-4">Se alla märken</Link>
+        <Link href="/scrollback/facebook-ads" className="underline underline-offset-4">Se alla märken</Link>
       </div>
     </Up>
     <Foot>Källa: Meta Ad Library, annonser som visats i EU och Storbritannien 1 januari till 30 november 2026.</Foot>
@@ -478,10 +481,10 @@ function Contact({ name }: { name: string }) {
       <label htmlFor="c-email" className="text-[13px] font-semibold">Din e-post, så bokar vi en genomgång</label>
       <input id="c-email" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }}
         placeholder="du@foretag.se"
-        className="rounded-full bg-white/10 px-5 py-3.5 text-[15px] text-white outline-none ring-1 ring-white/20 transition placeholder:text-white/40 focus:ring-2 focus:ring-[#d4ff3f]" />
-      {error && <p className="text-[13px] text-[#ff5ca8]" role="alert">{error}</p>}
+        className="rounded-full bg-white/10 px-5 py-3.5 text-[15px] text-white outline-none ring-1 ring-white/20 transition placeholder:text-white/40 focus:ring-2 focus:ring-rose-400" />
+      {error && <p className="text-[13px] text-rose-300" role="alert">{error}</p>}
       <button type="submit" disabled={state === 'sending'}
-        className="rounded-full bg-[#d4ff3f] py-3.5 text-[15px] font-bold text-[#101322] transition hover:bg-white disabled:opacity-60">
+        className="rounded-full bg-rose-600 py-3.5 text-[15px] font-semibold text-white transition hover:bg-rose-500 disabled:opacity-60">
         {state === 'sending' ? 'Skickar…' : 'Boka en genomgång'}
       </button>
       <p className="text-[12px] text-[var(--muted)]">Vi använder adressen bara för att boka genomgången.</p>
@@ -540,7 +543,7 @@ export function Story({ name, slug, d }: { name: string; slug: string; d: RecapD
   };
 
   return (
-    <main className="grid min-h-[100dvh] place-items-center bg-[#07080f] antialiased md:py-6"
+    <main className="grid min-h-[100dvh] place-items-center bg-[#FAF9F7] antialiased md:py-6"
       style={{ fontFamily: 'var(--font-geist-sans), system-ui, sans-serif' }}>
       <style>{`
         .g-up{opacity:0;transform:translateY(16px);animation:g-up .6s cubic-bezier(.2,.7,.2,1) forwards}
@@ -559,13 +562,13 @@ export function Story({ name, slug, d }: { name: string; slug: string; d: RecapD
       `}</style>
       <div className="flex items-center gap-4">
         <button onClick={() => go(-1)} disabled={i === 0} aria-label="Föregående"
-          className="hidden h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-0 md:grid">
+          className="hidden h-11 w-11 place-items-center rounded-full bg-white text-stone-700 ring-1 ring-stone-200 transition hover:bg-stone-50 disabled:opacity-0 md:grid">
           <ChevronLeft size={20} />
         </button>
         <section
           aria-roledescription="berättelse" aria-label={`Scrollback 2026 för ${name}`}
           onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { setDown(null); setPaused(false); }}
-          className={`@container relative flex h-[100dvh] w-screen select-none flex-col overflow-hidden transition-colors duration-500 md:h-[min(860px,92dvh)] md:w-auto md:aspect-[9/16] md:rounded-[32px] ${THEMES[card.theme]}`}
+          className={`@container relative flex h-[100dvh] w-screen select-none flex-col overflow-hidden transition-colors duration-500 md:h-[min(860px,92dvh)] md:w-auto md:aspect-[9/16] md:rounded-[32px] md:shadow-[0_30px_80px_-20px_rgba(28,25,23,0.35)] md:ring-1 md:ring-stone-200/60 ${THEMES[card.theme]}`}
         >
           {card.deco && <Deco key={`deco-${i}`} kind={card.deco} />}
           <div className="relative z-10 flex gap-1 px-4 pt-4">
@@ -588,7 +591,7 @@ export function Story({ name, slug, d }: { name: string; slug: string; d: RecapD
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <Link href="/scrollback2026" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
+            <Link href="/scrollback/facebook-ads" aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
           </div>
           <div key={i} className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pb-8 pt-4" aria-live="polite">
             <span className="sr-only">Kort {i + 1} av {list.length}: {card.label}</span>
@@ -598,7 +601,7 @@ export function Story({ name, slug, d }: { name: string; slug: string; d: RecapD
           </div>
         </section>
         <button onClick={() => go(1)} disabled={i === last} aria-label="Nästa"
-          className="hidden h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-0 md:grid">
+          className="hidden h-11 w-11 place-items-center rounded-full bg-white text-stone-700 ring-1 ring-stone-200 transition hover:bg-stone-50 disabled:opacity-0 md:grid">
           <ChevronRight size={20} />
         </button>
       </div>
