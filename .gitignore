@@ -54,3 +54,6 @@ data/brand-ingestion-results.json
 data/sas-destination-sov.json
 data/sas-sov-payload.json
 .gstack/
+
+# Genome 2026 recap inputs: Meta Ad Library data, never commit (public repo)
+data/genome-2026/
