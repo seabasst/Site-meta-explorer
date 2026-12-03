@@ -214,7 +214,7 @@ function Duel({ rows, rival }: { rows: [string, number, number][]; rival: string
   );
 }
 
-function cards(name: string, d: RecapData, share: () => void, copied: boolean, guess: number | null, setGuess: (n: number) => void): Card[] {
+function cards(name: string, slug: string, d: RecapData, share: () => void, copied: boolean, guess: number | null, setGuess: (n: number) => void): Card[] {
   const m = d.medians;
   const out: Card[] = [];
   const fav = d.weekdays.indexOf(Math.max(...d.weekdays));
@@ -437,21 +437,59 @@ function cards(name: string, d: RecapData, share: () => void, copied: boolean, g
     <Big i={1} base={60} text="Vad gav det i marginal?" />
     <Line i={2}>Annonsbiblioteket visar volym och räckvidd. Inte spend, ROAS eller vad som blev kvar efter varukostnad och frakt. Det räknar vi fram tillsammans med dig.</Line>
     <Up i={3} className="relative z-10 mt-7 flex flex-col gap-3">
-      <a href={`mailto:sebastian@kirimedia.co?subject=${encodeURIComponent(`Scrollback 2026: ${name}`)}`}
-        className="rounded-full bg-[#d4ff3f] py-3.5 text-center text-[15px] font-bold text-[#101322] transition hover:bg-white">
-        Boka en genomgång
+      <Contact name={name} />
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://genome.kirimedia.co/scrollback2026/${slug}`)}`}
+        target="_blank" rel="noopener noreferrer"
+        className="flex items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
+        Dela på LinkedIn <ArrowUpRight size={16} />
       </a>
-      <button onClick={share} className="rounded-full py-3.5 text-[15px] font-semibold ring-1 ring-current/30 transition hover:ring-current/60">
-        {copied ? 'Länken är kopierad' : 'Dela din Scrollback 2026'}
-      </button>
-      <Link href="/scrollback2026" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla märken</Link>
+      <p className="text-center text-[13px] text-[var(--muted)]">Tagga KiriMedia så ser vi den.</p>
+      <div className="flex justify-center gap-5 text-[14px] text-[var(--muted)]">
+        <button onClick={share} className="underline underline-offset-4">{copied ? 'Länken är kopierad' : 'Kopiera länken'}</button>
+        <Link href="/scrollback2026" className="underline underline-offset-4">Se alla märken</Link>
+      </div>
     </Up>
     <Foot>Källa: Meta Ad Library, annonser som visats i EU och Storbritannien 1 januari till 30 november 2026.</Foot>
   </> });
   return out;
 }
 
-export function Story({ name, d }: { name: string; d: RecapData }) {
+// The end card's lead form: lands in the same Notion sign-up database as the landing's request form.
+function Contact({ name }: { name: string }) {
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [error, setError] = useState('');
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError('Skriv en giltig e-postadress.'); return; }
+    setState('sending'); setError('');
+    const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, topic: `Scrollback 2026 genomgång: ${name}` }) }).catch(() => null);
+    if (r?.ok) setState('done');
+    else { setError('Det gick inte att skicka. Försök igen.'); setState('idle'); }
+  }
+  if (state === 'done') return (
+    <p className="rounded-2xl bg-white/10 px-4 py-4 text-[15px] leading-relaxed">
+      Tack. Vi hör av oss till <b>{email.trim()}</b> och bokar en tid.
+    </p>
+  );
+  return (
+    <form onSubmit={submit} noValidate className="flex flex-col gap-2">
+      <label htmlFor="c-email" className="text-[13px] font-semibold">Din e-post, så bokar vi en genomgång</label>
+      <input id="c-email" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }}
+        placeholder="du@foretag.se"
+        className="rounded-full bg-white/10 px-5 py-3.5 text-[15px] text-white outline-none ring-1 ring-white/20 transition placeholder:text-white/40 focus:ring-2 focus:ring-[#d4ff3f]" />
+      {error && <p className="text-[13px] text-[#ff5ca8]" role="alert">{error}</p>}
+      <button type="submit" disabled={state === 'sending'}
+        className="rounded-full bg-[#d4ff3f] py-3.5 text-[15px] font-bold text-[#101322] transition hover:bg-white disabled:opacity-60">
+        {state === 'sending' ? 'Skickar…' : 'Boka en genomgång'}
+      </button>
+      <p className="text-[12px] text-[var(--muted)]">Vi använder adressen bara för att boka genomgången.</p>
+    </form>
+  );
+}
+
+export function Story({ name, slug, d }: { name: string; slug: string; d: RecapData }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -462,7 +500,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
     await navigator.clipboard.writeText(url);
     setCopied(true);
   }, [name]);
-  const list = cards(name, d, share, copied, guess, setGuess);
+  const list = cards(name, slug, d, share, copied, guess, setGuess);
   const last = list.length - 1;
   const go = useCallback((n: number) => setI((c) => Math.max(0, Math.min(last, c + n))), [last]);
   const card = list[i];
@@ -477,6 +515,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input')) return;
       if (e.key === 'ArrowRight') go(1);
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === ' ') { e.preventDefault(); setPaused((p) => !p); }
@@ -488,7 +527,7 @@ export function Story({ name, d }: { name: string; d: RecapData }) {
   // Tap left third = back, rest = forward; holding pauses. Links and buttons keep their own clicks.
   const [down, setDown] = useState<number | null>(null);
   const onDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest('a,button')) return;
+    if ((e.target as HTMLElement).closest('a,button,input,label,form')) return;
     setDown(Date.now()); setPaused(true);
   };
   const onUp = (e: React.PointerEvent) => {

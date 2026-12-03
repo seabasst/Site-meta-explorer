@@ -26,5 +26,5 @@ export default async function RecapPage({ params }: Props) {
   if (!(await termsAccepted())) return <TermsGateScreen />;
   const r = await prisma.genomeRecap.findUnique({ where: where(slug), select: { name: true, data: true } });
   if (!r) notFound();
-  return <Story name={r.name} d={r.data as RecapData} />;
+  return <Story name={r.name} slug={slug} d={r.data as RecapData} />;
 }
