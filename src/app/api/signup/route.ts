@@ -74,6 +74,23 @@ export async function POST(request: Request) {
       );
     }
 
+    // Ping Slack once Notion has it. Own variable, not SLACK_WEBHOOK_URL, so setting it doesn't switch on the daily report.
+    // A Slack failure is only logged: the sign-up is already saved.
+    const slackUrl = process.env.SLACK_SIGNUP_WEBHOOK_URL;
+    if (slackUrl) {
+      const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const page = await response.json().catch(() => null);
+      const name = typeof body.name === 'string' ? body.name.trim() : '';
+      const text = [
+        `*Ny förfrågan på Genome* från ${esc(body.email.trim())}${name ? ` (${esc(name)})` : ''}`,
+        topic && esc(topic),
+        page?.url && `<${page.url}|Öppna i Notion>`,
+      ].filter(Boolean).join('\n');
+      await fetch(slackUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+        .then((r) => { if (!r.ok) console.error('Slack notify failed:', r.status); })
+        .catch((err) => console.error('Slack notify failed:', err));
+    }
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Sign-up submission error:', error);
