@@ -535,3 +535,27 @@ body {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -8px; }
 }
+
+/* Scrollback hub backdrop (src/components/scrollback-backdrop.tsx) */
+@keyframes sb-rewind {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+@keyframes sb-bar {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+/* Counters: an animated integer custom property printed through a CSS counter */
+@property --sb-n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+.sb-count { counter-reset: sb var(--sb-n); }
+.sb-count::after { content: counter(sb); }
+@keyframes sb-week { 0% { --sb-n: 1; } 70%, 100% { --sb-n: 52; } }
+@keyframes sb-days { 0% { --sb-n: 0; } 70%, 100% { --sb-n: 365; } }
+@keyframes sb-brands { 0% { --sb-n: 0; } 70%, 100% { --sb-n: 99; } }
+@media (prefers-reduced-motion: reduce) {
+  .sb-count { animation: none !important; }
+}

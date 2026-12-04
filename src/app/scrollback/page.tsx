@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ScrollbackNav } from "@/components/scrollback-nav";
 import { Ghost } from "@/app/dashboard/v3/ui";
+import { ScrollbackBackdrop } from "@/components/scrollback-backdrop";
 
 export const metadata = {
   title: "Scrollback · Genome",
@@ -20,8 +21,8 @@ const STORIES = [
     href: "/geo-scrollback",
     tag: "GEO",
     title: "Så här syntes ni i AI.",
-    body: "Omnämnanden i Google AI och ChatGPT, share of voice mot konkurrenter, vinnarsidor och innehållsval.",
-    status: "Live · Blomsterlandet demo",
+    body: "Omnämnanden i Google AI, share of voice mot konkurrenter och sidorna som AI citerar mest.",
+    status: "Live · 10 svenska märken",
   },
 ];
 
@@ -31,6 +32,7 @@ export default function ScrollbackHub() {
     <div className="min-h-[100dvh] bg-[#FAF9F7] text-stone-900 antialiased" style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}>
       <ScrollbackNav />
       <main className="relative overflow-hidden px-4 pb-20 pt-28 md:px-6 md:pt-36">
+        <ScrollbackBackdrop />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(55%_60%_at_50%_0%,#ffe4e6_0%,rgba(250,249,247,0)_70%)]" />
         <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
           <Ghost className="h-16 w-14 text-stone-900 drop-shadow-[0_12px_14px_rgba(28,25,23,0.25)] animate-[ghost-float_4s_ease-in-out_infinite] motion-reduce:animate-none md:h-20 md:w-[70px]" />
