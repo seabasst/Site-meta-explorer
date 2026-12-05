@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Big, type Card, Contact, Count, Duel, Foot, Kicker, Line, numberOptions, num, pct, Quiz, StoryPlayer, Up } from '@/components/scrollback-story';
 import type { GeoBrand } from './brands';
 
@@ -165,14 +164,17 @@ function cards(b: GeoBrand): Card[] {
 
     { theme: 'ink', label: 'Slut', body: <>
       <Kicker>Levererad av KiriMedia</Kicker>
-      <Big i={1} base={48} text="Vill ni se ert eget år i AI?" />
-      <Line i={2}>Samma genomgång för ert märke, mot era konkurrenter.</Line>
-      <Up i={3} className="relative z-10 mt-7 flex flex-col gap-3">
-        <Contact topic={`GEO Scrollback: förfrågan från ${b.name}-sidan`} label="Din e-post, så hör vi av oss" cta="Jag vill ha vår GEO Scrollback"
-          note="Vi använder adressen bara för att höra av oss om er GEO Scrollback." />
-        <Link href="/geo-scrollback" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla GEO Scrollbacks</Link>
+      <Big i={1} base={44} text="Vi är inte en traditionell byrå." />
+      <Line i={2}>Vi tar in stora mängder data och hjälper er att ta rätt beslut snabbare.</Line>
+      <Up i={3}><ul className="mt-5 flex flex-wrap gap-2">
+        {['Omvärldsanalys', 'Konkurrensanalys', 'AI-native processer', 'Synlighet i AI-sök'].map((s) => (
+          <li key={s} className="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold ring-1 ring-white/15">{s}</li>
+        ))}
+      </ul></Up>
+      <Up i={4} className="relative z-10 mt-7">
+        <Contact topic={`GEO Scrollback: förfrågan från ${b.name}-sidan`} label="Din e-post, så hör vi av oss" cta="Prata med oss"
+          note="Vi använder adressen bara för att höra av oss." />
       </Up>
-      <Foot>Källa: DataForSEO, Google AI Overviews, mätt {b.measured}.</Foot>
     </> },
   ];
 }
