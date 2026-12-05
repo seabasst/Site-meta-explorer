@@ -22,13 +22,13 @@ function Ranking({ rows, you }: { rows: [string, number][]; you: string }) {
       {rows.map(([name, v], k) => {
         const me = name === you;
         return (
-          <div key={name} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 text-[14px]">
+          <div key={name} className="grid grid-cols-[7.5rem_1fr_3.5rem] items-center gap-3 text-[14px]">
             <span className={`truncate ${me ? 'font-bold text-[var(--accent)]' : 'font-medium'}`}>{name}</span>
             <div className="h-3 rounded-full bg-current/10">
               <div className="g-wide h-full rounded-full" style={{ width: `${(v / max) * 100}%`, animationDelay: `${400 + k * 70}ms`,
                 background: me ? 'var(--accent)' : 'currentColor', opacity: me ? 1 : 0.35 }} />
             </div>
-            <span className="text-[13px] font-semibold tabular-nums">{num(v)}</span>
+            <span className="text-right text-[13px] font-semibold tabular-nums">{num(v)}</span>
           </div>
         );
       })}
@@ -165,14 +165,14 @@ function cards(b: GeoBrand): Card[] {
 
     { theme: 'ink', label: 'Slut', body: <>
       <Kicker>Levererad av KiriMedia</Kicker>
-      <Big i={1} base={60} text="Vill ni se ert eget år i AI?" />
-      <Line i={2}>Vi tar fram en GEO Scrollback för ert märke: omnämnanden i Google AI, share of voice mot konkurrenterna och sidorna som AI litar på.</Line>
+      <Big i={1} base={48} text="Vill ni se ert eget år i AI?" />
+      <Line i={2}>Samma genomgång för ert märke, mot era konkurrenter.</Line>
       <Up i={3} className="relative z-10 mt-7 flex flex-col gap-3">
         <Contact topic={`GEO Scrollback: förfrågan från ${b.name}-sidan`} label="Din e-post, så hör vi av oss" cta="Jag vill ha vår GEO Scrollback"
           note="Vi använder adressen bara för att höra av oss om er GEO Scrollback." />
         <Link href="/geo-scrollback" className="text-center text-[14px] text-[var(--muted)] underline underline-offset-4">Se alla GEO Scrollbacks</Link>
       </Up>
-      <Foot>GEO Pulse · Sverige · 2026. Källa: DataForSEO LLM Mentions, Google AI Overviews, mätt {b.measured}.</Foot>
+      <Foot>Källa: DataForSEO, Google AI Overviews, mätt {b.measured}.</Foot>
     </> },
   ];
 }

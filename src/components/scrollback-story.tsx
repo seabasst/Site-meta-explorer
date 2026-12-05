@@ -17,7 +17,8 @@ const round2 = (n: number) => { const p = 10 ** Math.max(0, Math.floor(Math.log1
 // Words break only at plain spaces; numbers use sv-SE no-break spaces, so they stay on one line.
 const fit = (text: string, base: number) => {
   const chars = Math.max(...text.split(' ').map((w) => w.length));
-  return `min(${base}px, calc((100cqw - 3.5rem) / ${(chars * 0.62).toFixed(2)}))`;
+  // Full size from an 812px-tall card up; shorter phones scale it down so the card never has to scroll.
+  return `min(${base}px, calc((100cqw - 3.5rem) / ${(chars * 0.62).toFixed(2)}), ${(base / 8.12).toFixed(2)}cqh)`;
 };
 
 // Number quiz: the real value rounded to two significant figures plus decoys. The factor set is picked from the value
@@ -254,6 +255,8 @@ export function StoryPlayer({ title, tag, closeHref, cards }: { title: string; t
         @keyframes g-pop{to{opacity:1;transform:none}}
         @keyframes g-float{to{transform:translate(-4%,-5%) rotate(8deg)}}
         @keyframes g-bar{from{width:0}to{width:100%}}
+        @container (max-height:640px){.g-fit{zoom:.92}}
+        @container (max-height:580px){.g-fit{zoom:.84}}
         @media (prefers-reduced-motion:reduce){.g-up,.g-grow,.g-wide,.g-pop,.g-float{animation:none;opacity:1;transform:none}}
       `}</style>
       <div className="flex items-center gap-4">
@@ -264,7 +267,7 @@ export function StoryPlayer({ title, tag, closeHref, cards }: { title: string; t
         <section
           aria-roledescription="berättelse" aria-label={title}
           onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { setDown(null); setPaused(false); }}
-          className={`@container relative flex h-[100dvh] w-screen select-none flex-col overflow-hidden transition-colors duration-500 md:h-[min(860px,92dvh)] md:w-auto md:aspect-[9/16] md:rounded-[32px] md:shadow-[0_30px_80px_-20px_rgba(28,25,23,0.35)] md:ring-1 md:ring-stone-200/60 ${THEMES[card.theme]}`}
+          className={`[container-type:size] relative flex h-[100dvh] w-screen select-none flex-col overflow-hidden transition-colors duration-500 md:h-[min(860px,92dvh)] md:w-auto md:aspect-[9/16] md:rounded-[32px] md:shadow-[0_30px_80px_-20px_rgba(28,25,23,0.35)] md:ring-1 md:ring-stone-200/60 ${THEMES[card.theme]}`}
         >
           {card.deco && <Deco key={`deco-${i}`} kind={card.deco} />}
           <div className="relative z-10 flex gap-1 px-4 pt-4">
@@ -289,7 +292,7 @@ export function StoryPlayer({ title, tag, closeHref, cards }: { title: string; t
             )}
             <Link href={closeHref} aria-label="Stäng" className="rounded-full p-2 transition hover:bg-current/10"><X size={18} /></Link>
           </div>
-          <div key={i} className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pb-8 pt-4" aria-live="polite">
+          <div key={i} className="g-fit relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pb-8 pt-4" aria-live="polite">
             <span className="sr-only">Kort {i + 1} av {cards.length}: {card.label}</span>
             <div className="flex-1" />
             <QuizCtx.Provider value={{ picked: answers[i], pick: (k) => setAnswers((a) => ({ ...a, [i]: k })) }}>
