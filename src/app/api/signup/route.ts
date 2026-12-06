@@ -65,7 +65,6 @@ export async function POST(request: Request) {
               },
             ],
           },
-          email: { email: body.email.trim() },
         },
       }),
     });
