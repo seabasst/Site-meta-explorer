@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
+import { lookupCompany } from '@/lib/company-lookup';
 
 const NOTION_DATABASE_ID = '2f5a66a6b1b680339d4ecbc1b741a756';
 
@@ -40,17 +41,20 @@ export async function POST(request: Request) {
       );
     }
 
+    const headers = {
+      'Authorization': `Bearer ${notionApiKey}`,
+      'Content-Type': 'application/json',
+      'Notion-Version': '2022-06-28',
+    };
+
     const response = await fetch('https://api.notion.com/v1/pages', {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${notionApiKey}`,
-        'Content-Type': 'application/json',
-        'Notion-Version': '2022-06-28',
-      },
+      headers,
       body: JSON.stringify({
         parent: {
           database_id: NOTION_DATABASE_ID,
         },
+        // "signed up" is a Notion created_time column, so the date fills itself.
         properties: {
           Name: {
             title: [
@@ -61,6 +65,7 @@ export async function POST(request: Request) {
               },
             ],
           },
+          email: { email: body.email.trim() },
         },
       }),
     });
@@ -73,23 +78,40 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+    const page = await response.json().catch(() => null);
 
-    // Ping Slack once Notion has it. Own variable, not SLACK_WEBHOOK_URL, so setting it doesn't switch on the daily report.
-    // A Slack failure is only logged: the sign-up is already saved.
-    const slackUrl = process.env.SLACK_SIGNUP_WEBHOOK_URL;
-    if (slackUrl) {
+    // After the response, so the form never waits on someone else's website: look the company up from the email domain,
+    // add it to the row, then ping Slack. Failures here are only logged: the sign-up is already saved.
+    after(async () => {
+      const info = await lookupCompany(body.email);
+      if (info && page?.id) {
+        await fetch(`https://api.notion.com/v1/pages/${page.id}`, {
+          method: 'PATCH',
+          headers,
+          body: JSON.stringify({ properties: {
+            website: { url: info.website },
+            ...(info.company && { company: { rich_text: [{ text: { content: info.company } }] } }),
+          } }),
+        })
+          .then((r) => { if (!r.ok) console.error('Notion company update failed:', r.status); })
+          .catch((err) => console.error('Notion company update failed:', err));
+      }
+
+      // Own variable, not SLACK_WEBHOOK_URL, so setting it doesn't switch on the daily report.
+      const slackUrl = process.env.SLACK_SIGNUP_WEBHOOK_URL;
+      if (!slackUrl) return;
       const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const page = await response.json().catch(() => null);
       const name = typeof body.name === 'string' ? body.name.trim() : '';
       const text = [
         `*Ny förfrågan på Genome* från ${esc(body.email.trim())}${name ? ` (${esc(name)})` : ''}`,
         topic && esc(topic),
+        info && `${info.website}${info.company ? `: ${esc(info.company)}` : ''}`,
         page?.url && `<${page.url}|Öppna i Notion>`,
       ].filter(Boolean).join('\n');
       await fetch(slackUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
         .then((r) => { if (!r.ok) console.error('Slack notify failed:', r.status); })
         .catch((err) => console.error('Slack notify failed:', err));
-    }
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {
