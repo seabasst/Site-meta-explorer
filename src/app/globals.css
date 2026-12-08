@@ -536,6 +536,12 @@ body {
   50% { translate: 0 -8px; }
 }
 
+/* Genome's Scrollback scroll: floats like the ghost, with a slow sway */
+@keyframes scroll-sway {
+  0%, 100% { translate: 0 0; rotate: -4deg; }
+  50% { translate: 0 -8px; rotate: 4deg; }
+}
+
 /* Scrollback hub backdrop (src/components/scrollback-backdrop.tsx) */
 @keyframes sb-rewind {
   from { transform: translateY(-50%); }
