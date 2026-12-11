@@ -58,3 +58,6 @@ data/sas-sov-payload.json
 # Benchmark pulls and panels are Meta Platform Data; this repo is public, so they live in the DB, not git
 data/benchmarks-raw/
 data/benchmark-panels/
+
+# Genome 2026 recap inputs: Meta Ad Library data, never commit (public repo)
+data/genome-2026/

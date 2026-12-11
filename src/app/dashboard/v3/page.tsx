@@ -66,6 +66,13 @@ export default function GenomeHome() {
           <Ghost className="h-14 w-12 text-stone-900 drop-shadow-[0_12px_14px_rgba(28,25,23,0.25)] transition-transform duration-300 animate-[ghost-float_4s_ease-in-out_infinite] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:animate-none lg:h-20 lg:w-[70px]" />
           <span className="text-[11px] font-medium text-stone-700 lg:text-xs">BlackWeek analysis</span>
         </Link>
+        <Link
+          href="/scrollback"
+          className="group absolute left-4 top-4 flex flex-col items-center gap-1.5 lg:left-10 lg:top-1/2 lg:-translate-y-1/2"
+        >
+          <ScrollFigure className="h-14 w-12 drop-shadow-[0_12px_14px_rgba(159,18,57,0.3)] transition-transform duration-300 animate-[scroll-sway_5s_ease-in-out_infinite] group-hover:scale-110 motion-reduce:animate-none lg:h-20 lg:w-[70px]" />
+          <span className="text-[11px] font-medium text-stone-700 lg:text-xs">Scrollback 2026</span>
+        </Link>
       </section>
 
       <TrendsSection trends={trends} error={trendsError} />
@@ -76,6 +83,30 @@ export default function GenomeHome() {
 
       <LeadDialog lead={lead} onClose={() => setLead(null)} />
     </div>
+  );
+}
+
+// Scrollback's mascot: a paper scroll between two rolls, glancing back, a rewind mark for a mouth.
+// Rose, so it never reads as the Black Week ghost.
+function ScrollFigure({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 72" aria-hidden className={className}>
+      <path fill="#e11d48" d="M13 12c-2 15 2 29 0 46h38c-2-17 2-31 0-46Z" />
+      <path fill="#fda4af" d="M24 44.5l7-4.5v9Zm8 0l7-4.5v9Z" strokeLinejoin="round" stroke="#fda4af" strokeWidth="1.5" />
+      {[8, 58].map((y) => (
+        <g key={y}>
+          <rect x="7" y={y - 5} width="50" height="10" rx="5" fill="#9f1239" />
+          <circle cx="6" cy={y} r="3.5" fill="#1c1917" />
+          <circle cx="58" cy={y} r="3.5" fill="#1c1917" />
+        </g>
+      ))}
+      {[24, 40].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="29" rx="5" ry="6.5" fill="#FAF9F7" />
+          <circle cx={x - 1.8} cy="27.5" r="2.6" fill="#1c1917" />
+        </g>
+      ))}
+    </svg>
   );
 }
 
